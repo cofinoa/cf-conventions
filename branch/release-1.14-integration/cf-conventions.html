@@ -7,7 +7,6 @@
 <meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="author" content="Brian&#160;Eaton, Jonathan&#160;Gregory, Bob&#160;Drach, Karl&#160;Taylor, Steve&#160;Hankin, John&#160;Caron, Rich&#160;Signell, Phil&#160;Bentley, Greg&#160;Rappa, Heinke&#160;Höck, Alison&#160;Pamment, Martin&#160;Juckes, Martin&#160;Raspaud, Jon&#160;Blower, Randy&#160;Horne, Timothy&#160;Whiteaker, David&#160;Blodgett, Charlie&#160;Zender, Daniel&#160;Lee, David&#160;Hassell, Alan&#160;D.&#160;Snow, Tobias&#160;Kölling, Dave&#160;Allured, Aleksandar&#160;Jelenak, Anders&#160;Meier&#160;Soerensen, Lucile&#160;Gaultier, Sylvain&#160;Herlédan, Fernando&#160;Manzano, Lars&#160;Bärring, Christopher&#160;Barker, Sadie&#160;L.&#160;Bartholomew, Thomas&#160;Lavergne, Bryan&#160;Lawrence, Neil&#160;Massey, Antonio&#160;S.&#160;Cofiño, Seth&#160;McGinnis, Patrick&#160;Van&#160;Laake, Lorea&#160;García&#160;San&#160;Martín, James&#160;Anstey, Hilawe&#160;Semunegus">
 <title>NetCDF Climate and Forecast (CF) Metadata Conventions</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
 /* Uncomment the following line when using as a custom stylesheet */
@@ -434,15 +433,290 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 #footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
-<!-- Theme CSS and JS -->
-<link id="theme-light" rel="stylesheet" href="themes/light-theme.css" media="(prefers-color-scheme: light)">
-<link id="theme-dark" rel="stylesheet" href="themes/dark-theme.css" media="(prefers-color-scheme: dark)">
-<script src="themes/theme-switcher.js"></script>
+<style id="theme-light" media="(prefers-color-scheme: light)">
+/*
+ * Light theme overrides.
+ *
+ * Currently uses the default Asciidoctor stylesheet
+ * without additional overrides.
+ */
 
-<!-- Toggle button -->
-<div style="position: fixed; top: 1rem; right: 1rem; z-index: 999;">
-  <button onclick="toggleTheme()">&#9680; Switch theme</button>
-</div>
+</style>
+
+<style id="theme-dark" media="(prefers-color-scheme: dark)">
+
+/* ----- Define a palette to use for the dark mode ----- */
+
+:root {
+  /* Backgrounds */
+  --bg: #1e1e1e;
+  --bg-alt: #2a2a2a;
+  --bg-light: #292929;
+
+  /* Text */
+  --fg: #e0e0e0;
+  --fg-muted: #aaaaaa;
+  --fg-inverse: #ffffff;
+
+  /* Borders and dividers */
+  --border: #444444;
+
+  /* Links and accents */
+  --link: #5aa0ff;
+  --link-hover: #7abaff;
+  --accent: #79b8ff;
+
+  /* Code blocks and inline code */
+  --code-bg: #2d2d2d;
+  --code-fg: #f8f8f2;
+
+  /* Table headers */
+  --table-head-bg: #2a2a2a;
+  --table-head-fg: #ffffff;
+
+  /* Admonitions and blockquotes */
+  --admonition-bg: #292929;
+  --admonition-border: #555555;
+  --admonition-fg: #dddddd;
+
+  /* Sidebar and TOC background */
+  --sidebar-bg: #252525;
+  --sidebar-fg: #e0e0e0;
+
+  /* Captions */
+  --caption:#E3C1BA;
+
+  /* Headings */
+  --heading-main:#FFA391;
+  --heading-sub:#E07D69;
+}
+
+
+/* ----- Apply the styling for dark mode defined colours ----- */
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Headings */
+h1, h2, #toctitle,
+.sidebarblock > .content > .title {
+  color: var(--heading-main);
+}
+h3, h4, h5, h6, #toctitle,
+.sidebarblock > .content > .title {
+  color: var(--heading-sub);
+}
+
+/* AsciiDoc default extra overrides required to above */
+#header > h1:first-child {
+  color: var(--fg-inverse);
+}
+#header .details {
+  color: var(--fg-muted);
+}
+
+/* Links */
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--link-hover);
+}
+
+/* Inline code */
+code,
+.literalblock code,
+.listingblock code,
+.exampleblock code {
+  background-color: var(--code-bg) !important;
+  color: var(--code-fg) !important;
+  border-radius: 3px;
+  padding: 0 0.2em;
+}
+
+
+/* Code blocks */
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 6px;
+  padding: 1em;
+}
+/* AsciiDoc default extra overrides required to above */
+.literalblock pre,
+.listingblock > .content > pre:not(.highlight),
+.listingblock > .content > pre[class="highlight"],
+.listingblock > .content > pre[class^="highlight "] {
+  background-color: var(--code-bg); /* dark background */
+  color: var(--code-fg);             /* light text */
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+}
+/* Example blocks (including code, listings, etc.) */
+.exampleblock > .content {
+  background-color: var(--code-bg);    /* dark background */
+  color: var(--code-fg);               /* light text */
+  border: 1px solid var(--border);     /* use dark border */
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+/* Remove inner pre border to avoid double border */
+.exampleblock > .content pre {
+  border: none;
+  background: transparent; /* inherit content bg */
+  color: inherit;
+}
+
+/* Example blocks (including code, listings, etc.) */
+.exampleblock > .content {
+  background-color: var(--border);    /* dark background */
+  color: var(--code-fg);               /* light text */
+  border: 1px solid var(--border);     /* use dark border */
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+
+/* Tables */
+table {
+  border-color: var(--border);
+}
+
+tbody tr {
+  color: var(--fg);
+  background-color: var(--bg-light);
+}
+/* NEW */
+tbody tr th p {
+  color: var(--fg);
+  background-color: var(--bg-light);
+}
+
+.tableblock th {
+  border: 1px solid var(--border);
+  background-color: var(--table-head-bg);
+  color: var(--table-head-fg);
+}
+
+/* AsciiDoc default extra overrides required to above */
+table tr td {
+  color: var(--fg);
+}
+/* Table headers */
+.tableblock thead th {
+  background-color: var(--border);
+  color: var(--table-head-fg);
+  font-weight: 600;
+}
+
+/* Table divider lines */
+/* Normal table cells */
+.tableblock td {
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+/* Admonitions */
+.admonitionblock {
+  background-color: var(--admonition-bg);
+  border-left: 4px solid var(--admonition-border);
+  color: var(--admonition-fg);
+}
+.admonitionblock td.content {
+  color: var(--admonition-fg);
+}
+/* AsciiDoc default extra overrides required to above */
+.admonitionblock > table td.content {
+  color: var(--admonition-fg);
+}
+
+/* TOC */
+.sidebarblock {
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-fg);
+}
+#toc {
+  background-color: var(--sidebar-bg);
+}
+#toc a {
+  color: var(--link);
+}
+
+#toc {
+  background-color: var(--sidebar-bg);
+}
+
+/* AsciiDoc default extra overrides required to above */
+#content #toc {
+  background-color: var(--sidebar-bg);
+}
+
+/* Horizontal rules */
+hr {
+  border-color: var(--border);
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 4px solid var(--admonition-border);
+  color: var(--fg-muted);
+}
+
+/* Figures and captions */
+figure {
+  background-color: transparent;
+}
+figcaption {
+  color: var(--caption);
+}
+title {
+  color: var(--caption);
+  font-weight: 400;
+  font-size: 0.9em;
+  margin-top: 0.3em;
+  margin-bottom: 0.8em;
+}
+
+/* Misc. overrides */
+hr.dashed {
+  border-top: 1px dashed var(--border);
+}
+
+/* Titles i.e. captions */
+.title {
+  color: var(--caption) !important;
+}
+
+
+/* (Block)quotes */
+.quoteblock blockquote,
+blockquote {
+  color: var(--fg-muted);
+}
+
+/* Blockquote attribution (e.g. -- Author) */
+.quoteblock .attribution {
+  color: var(--fg-muted);
+}
+
+/* Verse blocks (treated like blockquotes with <pre>) */
+.verseblock pre {
+  background-color: var(--bg-alt);
+  color: var(--fg);
+}
+
+.verseblock pre {
+  background-color: var(--bg-alt);
+  color: var(--fg);
+}
+
+</style>
 </head>
 <body class="book">
 <div id="header">
@@ -489,8 +763,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <span id="author39" class="author">James&#160;Anstey</span><br>
 <span id="author40" class="author">Hilawe&#160;Semunegus</span><br>
 <span id="revnumber">version 1.14 draft,</span>
-<span id="revdate">2026-12-07T01:00:39Z</span>
-<br><span id="revremark">CI:https://github.com/cofinoa/cf-conventions@refs/heads/release-1.14-integration(190a884de9721634fb697e4478778cf43d9a59e9)</span>
+<span id="revdate">2026-12-07T01:49:27Z</span>
+<br><span id="revremark">CI:https://github.com/cofinoa/cf-conventions@refs/heads/release-1.14-integration(a5514bee7547ea230298c253844b8745a13ceca1)</span>
 </div>
 </div>
 <div id="content">
@@ -15663,8 +15937,51 @@ OGC document 12-063. 1st May 2015.</p>
 <div id="footer">
 <div id="footer-text">
 Version 1.14 draft<br>
-Last updated 2026-12-07 01:00:04 UTC
+Last updated 2026-12-07 01:49:09 UTC
 </div>
 </div>
+<div style="position: fixed; top: 1rem; right: 1rem; z-index: 999;">
+  <button onclick="toggleTheme()">&#9680; Switch theme</button>
+</div>
+
+<script>
+(function () {
+  const lsKey = 'theme-mode';
+  const darkStyle = document.getElementById('theme-dark');
+  const lightStyle = document.getElementById('theme-light');
+
+  function applyMode(mode) {
+    darkStyle.media = mode === 'dark' ? 'all' : 'not all';
+    lightStyle.media = mode === 'light' ? 'all' : 'not all';
+  }
+
+  let mode;
+
+  try {
+    mode = localStorage.getItem(lsKey);
+  } catch (error) {
+    // Storage may be unavailable for local HTML files.
+  }
+
+  if (mode !== 'light' && mode !== 'dark') {
+    mode = window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark' : 'light';
+  }
+
+  applyMode(mode);
+
+  window.toggleTheme = function () {
+    mode = mode === 'dark' ? 'light' : 'dark';
+    applyMode(mode);
+
+    try {
+      localStorage.setItem(lsKey, mode);
+    } catch (error) {
+      // Theme switching remains available without storage.
+    }
+  };
+})();
+
+</script>
 </body>
 </html>
