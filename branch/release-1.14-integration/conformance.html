@@ -432,6 +432,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 #footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
+<!--
+  Shared HTML styles embedded in the document head by Asciidoctor.
+  Edit the CSS below to customise the light and dark themes.
+  Retain the theme-light and theme-dark IDs used by the switcher
+  in docinfo-footer.html.
+  Keep the styles embedded to support offline viewing.
+-->
+
 <style id="theme-light" media="(prefers-color-scheme: light)">
 /*
  * Light theme overrides.
@@ -2121,9 +2129,16 @@ If the optional formula term <code><strong>nsigma</strong></code> is supplied, i
 <div id="footer">
 <div id="footer-text">
 Version 1.14 draft<br>
-Last updated 2026-12-11 06:15:16 UTC
+Last updated 2026-12-11 15:49:46 UTC
 </div>
 </div>
+<!--
+  Shared theme switcher embedded at the end of the document body.
+  Switches between the styles defined in docinfo.html, using the
+  saved or system preference as the initial theme.
+  Keep the JavaScript embedded to support offline viewing.
+-->
+
 <div style="position: fixed; top: 1rem; right: 1rem; z-index: 999;">
   <button onclick="toggleTheme()">&#9680; Switch theme</button>
 </div>
